@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ethereal Tickets | Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-tint": "#494bd6",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#464554",
+                        "inverse-primary": "#c0c1ff",
+                        "outline-variant": "#c7c4d7",
+                        "tertiary-fixed": "#ffddb8",
+                        "secondary": "#006e2f",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#007432",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#767586",
+                        "secondary-fixed": "#6bff8f",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary": "#825100",
+                        "secondary-container": "#6bff8f",
+                        "surface-container": "#eceef0",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#4648d4",
+                        "primary-container": "#6063ee",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a36700",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed": "#002109",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-slate-50 dark:bg-slate-950 p-4 gap-2 border-r-0 font-['Plus_Jakarta_Sans'] font-medium">
+<div class="mb-8 px-2">
+<span class="text-lg font-bold text-indigo-600 block">Admin Dashboard</span>
+<span class="text-xs text-slate-500">System Controller</span>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-indigo-50 text-indigo-700 font-bold rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span>Listings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Seat Manager</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-surface-container-high">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-sm mb-4 active:opacity-80 transition-all">
+                Create Listing
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 h-screen overflow-y-auto relative flex flex-col">
+<!-- Top Header for Web -->
+<header class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto sticky top-0 z-30 bg-white/70 backdrop-blur-2xl shadow-sm shadow-indigo-500/5 font-['Plus_Jakarta_Sans'] tracking-tight">
+<h1 class="text-2xl font-extrabold tracking-tighter text-indigo-600">Listings Manager</h1>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-64 focus:ring-2 focus:ring-primary/20 text-sm transition-all" placeholder="Search events or movies..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border-2 border-white">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="professional male headshot with neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwAv-yBoVJjztdhpk5MjRGhm_vZJmeIkyORQZyqziiKve6CTBj8JY20wwMRFt8oEESElA78qHfjKFebWwbm_0nsXDU2yUXLXsyt4HzXjjcGhscBC1nwbCX6JKvJlIIcuJZpkO4p7sQyHKl7d2ntdGA8mzBFXygyy_TXHI5SVc_tvJ4JDNDf2OuzC7MYFMn33DCsvYkgl4IHDHnSNEFdV1xyo0P3pCeV_EvpBUIhONSzzJJbxWMtH83M5hClOl_HUXjH8_XRSO8Z-bj"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-screen-2xl mx-auto w-full space-y-8 pb-32">
+<!-- Filters & Actions Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-wrap gap-2">
+<button class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold flex items-center gap-2">
+                        All Listings <span class="bg-white/20 px-2 rounded-md text-xs">24</span>
+</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-sm font-semibold hover:bg-surface-container transition-colors">
+                        Live Now
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-sm font-semibold hover:bg-surface-container transition-colors">
+                        Drafts
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-sm font-semibold hover:bg-surface-container transition-colors">
+                        Archive
+                    </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2.5 rounded-xl bg-surface-container-lowest text-on-surface-variant border-none shadow-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container-lowest text-on-surface-variant border-none shadow-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="sort">sort</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid of Listings -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Listing Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col">
+<div class="relative h-48 overflow-hidden">
+<img alt="Concert venue" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="vibrant concert stage with colorful purple and blue lighting and a cheering crowd in silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQy7nr79plgMcclLKvehCMpQe1xG7L6MIFAzir0JaOUOquG1tKpuw6pQCeFL1lWkmdG9TjXtaD57Q6Sqq6nsA_m9lPPfbu8DTCi1QzhNNRlIl50yFYZMeRLBA0X-SQLclfDZKZsul_jJ1A8aJ5WlM5n5L8e7nM-HGn84pc3rnp8Rpxwcg6B5B40hoRAkzUYSazDR354BItJ3ddTO9QH1Ib4hdzd9a0U_2ErP-RXe6pXjXk0E6JhKfWUY3FrBuynT9C24h5KMBUdepH"/>
+<div class="absolute top-4 left-4 bg-primary/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-wider uppercase">Concert</div>
+<div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-lg bg-white/90 backdrop-blur-md text-primary flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<h3 class="font-headline font-bold text-on-surface text-lg leading-tight mb-2">Neon Nights: Summer Tour</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-xs mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>Aug 15, 2024</span>
+<span class="mx-1 text-outline">•</span>
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<span>Stadium Arena</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div>
+<span class="text-[10px] text-outline font-bold uppercase block mb-0.5">Tickets Sold</span>
+<div class="flex items-center gap-2">
+<div class="h-1.5 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%] rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-on-surface">85%</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-outline font-bold uppercase block mb-0.5">From</span>
+<span class="text-primary font-bold text-lg leading-none">$129</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Listing Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col">
+<div class="relative h-48 overflow-hidden">
+<img alt="Cinema theater" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="moody cinema theater interior with empty seats and light glowing from a large projection screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3M32Osbxq6dmGGrkEeQQ459BBmgEWNcQp_KJNSnai0AGd2XRwAKcBWDdt42m8J8vS6yMCefiPJduXh1YUXhWTAYwYVTBudht273JTUqY8apOw5-8mp6G13FxkXCrQheVAZYhfJOgMCCdgMX5cN3cm6QHSFh-ZX9-Gkhaf8xsSgudCdLaYDExt2ZdhuMUAOkf8UKoJRpyyw8G1Gx3TtlxuO9f0pXCfXccq4SNTgnYScGjTnRBl7iLKMPEobS90GiKuf6NCoWDwoUMz"/>
+<div class="absolute top-4 left-4 bg-tertiary/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-wider uppercase">Movie</div>
+<div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-lg bg-white/90 backdrop-blur-md text-primary flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<h3 class="font-headline font-bold text-on-surface text-lg leading-tight mb-2">The Silent Horizon</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-xs mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span>Daily Showings</span>
+<span class="mx-1 text-outline">•</span>
+<span class="material-symbols-outlined text-sm" data-icon="movie">movie</span>
+<span>Main Cinema</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div>
+<span class="text-[10px] text-outline font-bold uppercase block mb-0.5">Availability</span>
+<div class="flex items-center gap-2">
+<div class="h-1.5 w-24 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[40%] rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-on-surface">40%</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-outline font-bold uppercase block mb-0.5">Price</span>
+<span class="text-primary font-bold text-lg leading-none">$18</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Add New Placeholder -->
+<button class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-8 text-outline hover:border-primary hover:text-primary hover:bg-primary-fixed/30 transition-all group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</div>
+<span class="font-bold text-sm">Add New Listing</span>
+<span class="text-xs mt-1">Concerts, Movies, or Festivals</span>
+</button>
+<!-- Listing Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col">
+<div class="relative h-48 overflow-hidden opacity-60">
+<img alt="Festival" class="w-full h-full object-cover" data-alt="large outdoor festival crowd at sunset with dust in the air and warm orange light filtering through trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3Ob8HGtZ5qZTDVp_aUFEOlq3e3uwoha0tYMSwB0m-QLuhzwKLqgeIAXvEgSSqA20Kc4Yzvs_j7XMijTL_1kXRKTf8Ur8tRU-U69JlgspauxYSa9xF3S1ap7q8y2pUGAabFzi3b-q0FaQRVgqQHe2_AQuKQsbHMkFio8BxeuvGlBL1g7f3w3ddaM_tKpzVxg3AKwoC3D90CmBOWDonphoPvsnEIFfczafU19BfppjzOi3PvB0xI-CJ1xpG_64ErC5gzek5HAnKO9w"/>
+<div class="absolute top-4 left-4 bg-outline/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full tracking-wider uppercase">Archived</div>
+</div>
+<div class="p-5 flex-1 flex flex-col grayscale">
+<h3 class="font-headline font-bold text-on-surface text-lg leading-tight mb-2">Winter Solstice 2023</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-xs mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+<span>Ended Dec 22</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<button class="text-xs font-bold text-primary hover:underline">Re-list Event</button>
+<span class="material-symbols-outlined text-outline" data-icon="more_horiz">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Create Listing Side Panel (Overlay Context) -->
+<div class="fixed inset-y-0 right-0 w-full md:w-[480px] bg-white shadow-2xl z-50 transform translate-x-0 transition-transform duration-500 ease-in-out border-l border-outline-variant flex flex-col">
+<div class="p-6 border-b border-surface-container flex items-center justify-between sticky top-0 bg-white z-10">
+<div>
+<h2 class="text-xl font-headline font-extrabold text-on-surface">New Listing</h2>
+<p class="text-xs text-on-surface-variant">Fill in the details to create a new event</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Media Upload Section -->
+<section>
+<label class="block text-sm font-bold text-on-surface mb-3">Event Imagery</label>
+<div class="w-full aspect-video rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-low flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-4xl text-outline mb-2" data-icon="cloud_upload">cloud_upload</span>
+<span class="text-xs font-medium text-outline">Drag and drop or click to upload</span>
+<span class="text-[10px] text-outline-variant mt-1">Recommended: 1920x1080px (Max 5MB)</span>
+</div>
+</section>
+<!-- Basic Information -->
+<section class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Listing Title</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm" placeholder="e.g. Midnight Jazz Session" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Category</label>
+<select class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm appearance-none">
+<option>Concert</option>
+<option>Movie</option>
+<option>Theater</option>
+<option>Sports</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Base Price ($)</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm" placeholder="49.00" type="number"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Description</label>
+<textarea class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm resize-none" placeholder="Tell your audience what this event is about..." rows="4"></textarea>
+</div>
+</section>
+<!-- Venue & Logistics -->
+<section class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Venue Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="location_on">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm" placeholder="e.g. Grand Plaza Center" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Start Date</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm" type="date"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold text-outline uppercase tracking-wider">Start Time</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 transition-all text-sm" type="time"/>
+</div>
+</div>
+</section>
+</div>
+<div class="p-6 border-t border-surface-container bg-white flex gap-3">
+<button class="flex-1 px-6 py-4 rounded-xl border border-outline-variant text-on-surface font-bold text-sm hover:bg-surface-container transition-all">
+                    Save as Draft
+                </button>
+<button class="flex-1 px-6 py-4 rounded-xl bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+                    Publish Listing
+                </button>
+</div>
+</div>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary text-on-primary shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-105 active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</main>
+<!-- BottomNavBar for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white/80 backdrop-blur-3xl px-4 pt-3 pb-8 shadow-[0_-10px_40px_rgba(99,102,241,0.08)] flex justify-around items-center">
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Manage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

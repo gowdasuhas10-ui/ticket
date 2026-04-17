@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Bookings | Ethereal Tickets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#494bd6",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#464554",
+                    "inverse-primary": "#c0c1ff",
+                    "outline-variant": "#c7c4d7",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary": "#006e2f",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#767586",
+                    "secondary-fixed": "#6bff8f",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary": "#825100",
+                    "secondary-container": "#6bff8f",
+                    "surface-container": "#eceef0",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#4648d4",
+                    "primary-container": "#6063ee",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#a36700",
+                    "on-primary-fixed": "#07006c",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#002109",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-64 border-r-0 bg-slate-50 dark:bg-slate-950 p-4 gap-2 fixed left-0 top-0">
+<div class="mb-8 px-4 py-2">
+<span class="text-lg font-bold text-indigo-600 font-['Plus_Jakarta_Sans']">Admin Dashboard</span>
+<p class="text-xs text-slate-500">System Controller</p>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span>Listings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Seat Manager</span>
+</a>
+<!-- Active State Logic: Bookings Page -->
+<a class="flex items-center gap-3 px-4 py-3 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 font-bold rounded-xl font-['Plus_Jakarta_Sans']" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<button class="mb-6 mx-2 py-3 px-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>Create Listing</span>
+</button>
+<div class="border-t border-slate-200 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all font-['Plus_Jakarta_Sans'] font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-6 md:p-10 pb-24 md:pb-10">
+<!-- Header Section (Editorial Layout) -->
+<header class="max-w-7xl mx-auto mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<span class="text-primary font-bold tracking-widest text-xs uppercase">Management Console</span>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface">Bookings <span class="text-outline">Insights</span></h1>
+<p class="text-on-surface-variant max-w-md">Monitor real-time ticket sales, manage attendee requests, and process financial adjustments.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-3">
+<img alt="Admin" class="w-10 h-10 rounded-full border-4 border-surface" data-alt="professional headshot of female system administrator with soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdu8_UDG8QSdfGR4MVMPxaZziy46iuodYCsdlSn_NQeVl90a0CanmjeN0VGHZH5tbzpKS57UoiCJNs_TA8KyEsK3bi49f1Jya6ySqsmZlpKCR_IwNL9uKoDM_paXSyJizfis-0yD9D7ccNvTbvNMoMqnKSJ8JGBQQF6SE1DqS25zsE-i7_uSnE9Hdh2L8YpXFMM3YiT-sR_Sm6hEGPiGulMyQVDUUX3ykvt-C4RqTXKcZ4R2p18dp4ccupCc-lcpZMohPO9C6uBICg"/>
+<img alt="Admin" class="w-10 h-10 rounded-full border-4 border-surface" data-alt="close-up portrait of male support lead in a bright modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIMvtxjuA2Jhq1bHeh_ojUm9ZfUJNv44KvZAdnfWbytD1l6Ql1eHjOdj3enOZlb44Uo3XvLwDdlrWFgeF44kjC5oKKAqWg1koPV5aC6IDoAxm7yLsYBnckFlGSt1USsKNMVnVKrri3Gqm9T11Aw3efRQ3XWyElvu3n1QWDNK71bxhSectjOUY3z4SlxFBJ5iGAGnjRGs2RWcg_nsKXcVLuwEx2QbmFF4X4At0zcrUc9JjvQe8GJxSUVTjZgrZDrkbrHKajCs3oFKmD"/>
+<div class="w-10 h-10 rounded-full border-4 border-surface bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-primary">+12</div>
+</div>
+<button class="p-3 bg-surface-container-lowest rounded-full shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Stats Overview (Asymmetric Bento Grid) -->
+<section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<div class="md:col-span-4 bg-primary-container p-8 rounded-xl text-on-primary-container relative overflow-hidden flex flex-col justify-between min-h-[180px]">
+<div class="relative z-10">
+<span class="text-sm font-medium opacity-80">Total Revenue (24h)</span>
+<h2 class="text-4xl font-extrabold mt-1 tracking-tight">$42,890.00</h2>
+</div>
+<div class="flex items-center gap-2 text-sm font-bold bg-white/20 w-fit px-3 py-1 rounded-full relative z-10">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                    +12.5%
+                </div>
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<span class="text-on-surface-variant text-sm font-medium">Active Bookings</span>
+<h2 class="text-4xl font-extrabold mt-1 text-on-surface tracking-tight">1,248</h2>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-on-surface-variant text-sm font-medium">Pending Refunds</span>
+<h2 class="text-4xl font-extrabold mt-1 text-error tracking-tight">14</h2>
+</div>
+<span class="material-symbols-outlined text-error p-2 bg-error-container rounded-lg" data-icon="emergency">emergency</span>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                    Take Action <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Filters & Search (The Control Bar) -->
+<section class="max-w-7xl mx-auto mb-6">
+<div class="bg-surface-container-lowest p-4 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+<!-- Status Tabs -->
+<div class="flex bg-surface-container-low p-1 rounded-xl w-fit">
+<button class="px-6 py-2 bg-white text-primary font-bold rounded-lg shadow-sm text-sm">All</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-on-surface font-medium text-sm">Confirmed</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-on-surface font-medium text-sm">Pending</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-on-surface font-medium text-sm">Cancelled</button>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<div class="relative flex-1 min-w-[240px]">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all text-sm" placeholder="Search by ID, User, or Event..." type="text"/>
+</div>
+<div class="flex items-center gap-2 px-4 py-3 bg-surface-container-low rounded-xl text-sm font-medium text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>Oct 1 - Oct 31, 2023</span>
+</div>
+<button class="p-3 bg-surface-container-low rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Data Table -->
+<section class="max-w-7xl mx-auto">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline">Booking ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline">User / Customer</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline">Event Details</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline text-right">Amount</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline text-center">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline">Date</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1: Confirmed -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<span class="font-mono text-sm font-bold text-on-surface">#ET-88291</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-primary">SM</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Miller</p>
+<p class="text-xs text-on-surface-variant">sarah.m@example.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Neon Horizon Fest</p>
+<p class="text-xs text-on-surface-variant">VIP Access • Row A</p>
+</td>
+<td class="px-6 py-5 text-right font-bold text-sm">$499.00</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                                        Confirmed
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 rounded-lg" title="View Details">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 rounded-lg" title="Contact User">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Pending -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<span class="font-mono text-sm font-bold text-on-surface">#ET-88294</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold text-tertiary">JD</div>
+<div>
+<p class="text-sm font-bold text-on-surface">James Dalton</p>
+<p class="text-xs text-on-surface-variant">j.dalton@webmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Midnight Jazz Solo</p>
+<p class="text-xs text-on-surface-variant">Standard Seating</p>
+</td>
+<td class="px-6 py-5 text-right font-bold text-sm">$85.00</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-2"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 25, 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-white rounded-lg hover:shadow-md transition-shadow">Process</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Cancelled -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<span class="font-mono text-sm font-bold text-on-surface">#ET-88301</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-outline">RK</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Rita Khan</p>
+<p class="text-xs text-on-surface-variant">khan.rita@edu.org</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Digital Arts Expo</p>
+<p class="text-xs text-on-surface-variant">Group Ticket (4x)</p>
+</td>
+<td class="px-6 py-5 text-right font-bold text-sm text-on-surface-variant line-through">$120.00</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-2"></span>
+                                        Cancelled
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 26, 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-error hover:bg-error-container/50 rounded-lg" title="Issue Refund">
+<span class="material-symbols-outlined text-lg" data-icon="currency_exchange">currency_exchange</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Confirmed -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-5">
+<span class="font-mono text-sm font-bold text-on-surface">#ET-88310</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-on-secondary-fixed-variant">AW</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Alan Wright</p>
+<p class="text-xs text-on-surface-variant">alan.w88@mail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Retro Gaming Night</p>
+<p class="text-xs text-on-surface-variant">Early Bird Access</p>
+</td>
+<td class="px-6 py-5 text-right font-bold text-sm">$45.00</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                                        Confirmed
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 26, 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 rounded-lg" title="View Details">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary-fixed/30 rounded-lg" title="Contact User">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-surface-container-low/30 border-t border-surface-container flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Showing <span class="font-bold text-on-surface">1-10</span> of 1,248 bookings</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant text-xs font-bold">2</button>
+<button class="px-3 py-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant text-xs font-bold">3</button>
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Authority: JSON - Responsive Pivot) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl shadow-[0_-10px_40px_rgba(99,102,241,0.08)] rounded-t-[24px]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Search</span>
+</div>
+<!-- Active State Logic: Booking List screen -->
+<div class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl px-5 py-2.5 shadow-lg shadow-indigo-600/20">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">My Tickets</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Profile</span>
+</div>
+</nav>
+<!-- Visual Polish: Background Elements -->
+<div class="fixed top-0 right-0 -z-10 w-96 h-96 bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-64 h-64 bg-secondary/5 blur-[100px] rounded-full"></div>
+</body></html>

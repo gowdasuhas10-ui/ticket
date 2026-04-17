@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports &amp; Analytics | Ethereal Tickets</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#494bd6",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#464554",
+                    "inverse-primary": "#c0c1ff",
+                    "outline-variant": "#c7c4d7",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary": "#006e2f",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#767586",
+                    "secondary-fixed": "#6bff8f",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary": "#825100",
+                    "secondary-container": "#6bff8f",
+                    "surface-container": "#eceef0",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#4648d4",
+                    "primary-container": "#6063ee",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#a36700",
+                    "on-primary-fixed": "#07006c",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#002109",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-x-hidden">
+<!-- SideNavBar (Admin Dashboard) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-50 border-r-0 p-4 gap-2 z-50">
+<div class="mb-8 px-2">
+<h2 class="text-lg font-bold text-indigo-600 font-headline">Admin Dashboard</h2>
+<p class="text-[11px] text-slate-500 uppercase tracking-widest font-bold">System Controller</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span>Listings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Seat Manager</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-indigo-50 text-indigo-700 font-bold rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1 border-t border-slate-200/50">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<div class="p-4 bg-surface-container-low rounded-xl mt-4 mb-2">
+<div class="flex items-center gap-3 mb-3">
+<img alt="Admin administrator" class="w-8 h-8 rounded-full bg-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXK8XW9vdC39B3_ZsXnVx4GG5XPspNH9N8MfGyJSkO0_s4AlIegHPy08tU09EDpraaKN3pYD07U43ihukUhM4iBXIm-FA-EXZ2QTua6lFUa8evwo9OGvGkDSGDCtgKE2RoRZUB_STdb9QYGRJudKbIHA-r5hprQDNlowhQ_21ta0VHQhCwy8_9j2dBQ5R-7MUzZqquWB6gFPaygX7uyRT416BViTnegcGzM1UoS7yVpWnuRHdCZIF1oFE-UvpmOLsEdpIx1xLTxQV"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Alexander Vance</p>
+<p class="text-[10px] text-on-surface-variant">Master Admin</p>
+</div>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary text-xs font-bold rounded-lg active:scale-95 transition-transform">Create Listing</button>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 transition-all rounded-xl font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-6 md:p-10 max-w-7xl mx-auto w-full">
+<!-- Top Navigation (Mobile & Desktop Header) -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<nav class="flex items-center gap-2 text-xs font-semibold text-primary mb-2">
+<span class="opacity-60">ADMIN</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>REPORTS &amp; ANALYTICS</span>
+</nav>
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface leading-none">Financial Performance</h1>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface font-semibold rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-indigo-600">download</span>
+<span class="text-sm">Export PDF</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary font-semibold rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all active:scale-95">
+<span class="material-symbols-outlined">csv</span>
+<span class="text-sm">Download CSV</span>
+</button>
+</div>
+</header>
+<!-- Insights Summary Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent hover:border-primary/10 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-bold text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 12.4%
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium mb-1 uppercase tracking-wider">Gross Revenue</p>
+<h3 class="text-2xl font-extrabold">$2,482,900</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent hover:border-primary/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined">confirmation_number</span>
+</div>
+<span class="text-xs font-bold text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 8.1%
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium mb-1 uppercase tracking-wider">Tickets Sold</p>
+<h3 class="text-2xl font-extrabold">42,105</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent hover:border-primary/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-xs font-bold text-error flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> 2.4%
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium mb-1 uppercase tracking-wider">Unique Users</p>
+<h3 class="text-2xl font-extrabold">18,290</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent hover:border-primary/10 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">event_seat</span>
+</div>
+<span class="text-xs font-bold text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 15.7%
+                    </span>
+</div>
+<p class="text-on-surface-variant text-xs font-medium mb-1 uppercase tracking-wider">Avg. Occupancy</p>
+<h3 class="text-2xl font-extrabold">88.4%</h3>
+</div>
+</section>
+<!-- Filters & Selectors -->
+<section class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-surface-container-low p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="flex bg-surface-container-lowest p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold bg-primary text-on-primary rounded-md">This Month</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-primary">Last Month</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant hover:text-primary">Year to Date</button>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<button class="flex items-center gap-2 text-xs font-bold text-on-surface px-3 py-1.5 border border-outline-variant/30 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Custom Range</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tight">Compare to:</span>
+<select class="bg-surface-container-lowest border-none text-xs font-bold rounded-lg focus:ring-primary py-1.5 pl-3 pr-8 shadow-sm">
+<option>Previous Period</option>
+<option>Previous Year</option>
+<option>Dynamic Benchmark</option>
+</select>
+</div>
+</section>
+<!-- Charts Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Revenue Trend (Line Chart) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h4 class="text-lg font-bold tracking-tight mb-1">Revenue Trend</h4>
+<p class="text-xs text-on-surface-variant font-medium">Daily gross revenue across all venues</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Active</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-slate-200"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Forecast</span>
+</div>
+</div>
+</div>
+<!-- Visual Placeholder for Line Chart -->
+<div class="relative h-64 w-full flex items-end gap-2 px-2">
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+</div>
+<svg class="absolute bottom-0 left-0 w-full h-full preserve-3d" fill="none" viewbox="0 0 800 200">
+<path d="M0,180 C50,160 100,190 150,140 S250,50 300,80 S400,120 450,100 S550,20 600,40 S700,90 800,30" stroke="url(#paint0_linear)" stroke-linecap="round" stroke-width="4"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear" x1="0" x2="800" y1="0" y2="0">
+<stop stop-color="#4648d4"></stop>
+<stop offset="1" stop-color="#6063ee"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Floating Data Node -->
+<div class="absolute left-[56%] top-[20%] glass-panel border border-primary/20 p-3 rounded-xl shadow-xl z-10 scale-110">
+<p class="text-[10px] font-bold text-primary mb-0.5">OCT 14</p>
+<p class="text-sm font-extrabold">$142,500.00</p>
+</div>
+</div>
+<div class="flex justify-between mt-6 px-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span>Oct 01</span>
+<span>Oct 07</span>
+<span>Oct 14</span>
+<span>Oct 21</span>
+<span>Oct 28</span>
+</div>
+</div>
+<!-- Venue Distribution (Bar Chart) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<h4 class="text-lg font-bold tracking-tight mb-1">Top Venues</h4>
+<p class="text-xs text-on-surface-variant font-medium mb-8">Revenue by location</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Grand Palladium</span>
+<span>$840k</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Neon Sphere</span>
+<span>$612k</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary/70 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>The Echo Hall</span>
+<span>$430k</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary/50 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Civic Plaza</span>
+<span>$290k</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary/30 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 text-xs font-bold text-primary hover:bg-primary-fixed/30 transition-colors rounded-xl border border-dashed border-primary/30">
+                    View All Venues
+                </button>
+</div>
+<!-- Venue Occupancy (Heatmap) -->
+<div class="lg:col-span-12 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h4 class="text-lg font-bold tracking-tight mb-1">Venue Occupancy Heatmap</h4>
+<p class="text-xs text-on-surface-variant font-medium">Hourly activity and density throughout the week</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant">LESS</span>
+<div class="flex gap-1">
+<div class="w-4 h-4 rounded-sm bg-indigo-50"></div>
+<div class="w-4 h-4 rounded-sm bg-indigo-200"></div>
+<div class="w-4 h-4 rounded-sm bg-indigo-400"></div>
+<div class="w-4 h-4 rounded-sm bg-indigo-600"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">MORE</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<div class="min-w-[800px]">
+<div class="grid grid-cols-13 gap-1">
+<!-- Time Labels -->
+<div class="col-span-1"></div>
+<div class="col-span-12 grid grid-cols-12 text-[10px] font-bold text-on-surface-variant mb-2">
+<span>08AM</span><span>10AM</span><span>12PM</span><span>02PM</span><span>04PM</span><span>06PM</span><span>08PM</span><span>10PM</span><span>12AM</span><span>02AM</span><span>04AM</span><span>06AM</span>
+</div>
+<!-- Monday -->
+<div class="col-span-1 text-[10px] font-bold py-2">MON</div>
+<div class="col-span-12 grid grid-cols-24 gap-1">
+<!-- Generated blocks for heatmap effect -->
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-100"></div><div class="h-8 rounded-sm bg-indigo-200"></div>
+<div class="h-8 rounded-sm bg-indigo-400"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-400"></div><div class="h-8 rounded-sm bg-indigo-200"></div>
+<div class="h-8 rounded-sm bg-indigo-200"></div><div class="h-8 rounded-sm bg-indigo-100"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+</div>
+<!-- Friday (Peak example) -->
+<div class="col-span-1 text-[10px] font-bold py-2 mt-2">FRI</div>
+<div class="col-span-12 grid grid-cols-24 gap-1 mt-2">
+<div class="h-8 rounded-sm bg-indigo-100"></div><div class="h-8 rounded-sm bg-indigo-100"></div>
+<div class="h-8 rounded-sm bg-indigo-200"></div><div class="h-8 rounded-sm bg-indigo-400"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-400"></div>
+<div class="h-8 rounded-sm bg-indigo-400"></div><div class="h-8 rounded-sm bg-indigo-400"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-600"></div><div class="h-8 rounded-sm bg-indigo-600"></div>
+<div class="h-8 rounded-sm bg-indigo-400"></div><div class="h-8 rounded-sm bg-indigo-200"></div>
+<div class="h-8 rounded-sm bg-indigo-100"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+</div>
+<!-- Sunday (Relaxed example) -->
+<div class="col-span-1 text-[10px] font-bold py-2 mt-2">SUN</div>
+<div class="col-span-12 grid grid-cols-24 gap-1 mt-2">
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-100"></div>
+<div class="h-8 rounded-sm bg-indigo-100"></div><div class="h-8 rounded-sm bg-indigo-200"></div>
+<div class="h-8 rounded-sm bg-indigo-400"></div><div class="h-8 rounded-sm bg-indigo-400"></div>
+<div class="h-8 rounded-sm bg-indigo-200"></div><div class="h-8 rounded-sm bg-indigo-200"></div>
+<div class="h-8 rounded-sm bg-indigo-100"></div><div class="h-8 rounded-sm bg-indigo-100"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+<div class="h-8 rounded-sm bg-indigo-50"></div><div class="h-8 rounded-sm bg-indigo-50"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User Behavior Bento -->
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+<div class="bg-primary p-8 rounded-xl text-on-primary">
+<h5 class="text-sm font-bold uppercase tracking-widest opacity-80 mb-6">Device Split</h5>
+<div class="flex items-center gap-6">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="48" cy="48" fill="transparent" r="40" stroke="rgba(255,255,255,0.2)" stroke-width="8"></circle>
+<circle cx="48" cy="48" fill="transparent" r="40" stroke="white" stroke-dasharray="251.2" stroke-dashoffset="60" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-extrabold">76%</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+<span class="text-xs font-bold">Mobile App</span>
+</div>
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-[20px]">desktop_windows</span>
+<span class="text-xs font-bold">Web Browser</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<h5 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Refund Rate</h5>
+<h2 class="text-4xl font-extrabold text-error">0.82%</h2>
+<p class="text-xs font-medium text-on-surface-variant mt-2">Decreased from 1.2% last month</p>
+</div>
+<div class="w-full h-1 bg-slate-100 rounded-full mt-6">
+<div class="h-full bg-secondary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<h5 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Support Load</h5>
+<h2 class="text-4xl font-extrabold text-primary">Avg 2m</h2>
+<p class="text-xs font-medium text-on-surface-variant mt-2">First response time (FRT)</p>
+</div>
+<div class="flex gap-1 mt-6">
+<div class="flex-1 h-8 bg-primary-fixed rounded"></div>
+<div class="flex-1 h-12 bg-primary-fixed rounded"></div>
+<div class="flex-1 h-6 bg-primary-fixed rounded"></div>
+<div class="flex-1 h-10 bg-primary-container rounded"></div>
+<div class="flex-1 h-8 bg-primary-fixed rounded"></div>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-20 pb-12 border-t border-outline-variant/20 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-widest gap-4">
+<div class="flex items-center gap-4">
+<span>© 2024 Ethereal Tickets</span>
+<span>Security Level: Tier 4</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Engine</a>
+<a class="hover:text-primary transition-colors" href="#">API Logs</a>
+<a class="hover:text-primary transition-colors" href="#">System Health</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB - suppressed based on Shell Visibility Rules (only on main functional dashboards) -->
+<!-- However, for an Admin Analytics page, a "Generate Custom Report" FAB is useful -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-2xl shadow-primary/40 flex items-center justify-center active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined">add_chart</span>
+</button>
+</body></html>

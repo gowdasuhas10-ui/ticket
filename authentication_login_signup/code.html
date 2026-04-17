@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ethereal Tickets - Access Your Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#e1e0ff",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-tint": "#494bd6",
+                      "surface": "#f7f9fb",
+                      "on-surface-variant": "#464554",
+                      "inverse-primary": "#c0c1ff",
+                      "outline-variant": "#c7c4d7",
+                      "tertiary-fixed": "#ffddb8",
+                      "secondary": "#006e2f",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#4ae176",
+                      "on-background": "#191c1e",
+                      "background": "#f7f9fb",
+                      "on-secondary-container": "#007432",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#767586",
+                      "secondary-fixed": "#6bff8f",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d8dadc",
+                      "on-secondary-fixed-variant": "#005321",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary": "#825100",
+                      "secondary-container": "#6bff8f",
+                      "surface-container": "#eceef0",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-container": "#fffbff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#4648d4",
+                      "primary-container": "#6063ee",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-container": "#fffbff",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#a36700",
+                      "on-primary-fixed": "#07006c",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-fixed": "#002109",
+                      "on-surface": "#191c1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden">
+<main class="flex min-h-screen w-full">
+<!-- Left Side: Visual Experience (Hidden on Mobile) -->
+<section class="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 overflow-hidden bg-primary overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60 mix-blend-overlay" data-alt="cinematic wide shot of a futuristic concert hall with glowing indigo neon lights and a crowd in soft bokeh blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6M0-wm4T8yTKwnajHYIfhfmJqKjemvLzrPxwGCcOsj6dtvlcNVCpnIMNgl9RsNmbdCzg0Nw11lszGVAXD-Azk5EppkN5l0Bihdr5r7FsgChD0a73h4U6zVo_3QRKGo0J4GNGjrktYM-fbs0b_QDGIZJuykNzLj0Qn-ijBOE-S5nWxbk3sOWKV6Dp07h-lmcrYYjoxMRckUn-h9W_ze7mu5dIzx9dl6NbSSTBOOHafNqKbnElFOpBzt82Bc0x1VAY4liUljyHoHKs9"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-primary-container opacity-90"></div>
+</div>
+<!-- Branding -->
+<div class="relative z-10 flex items-center gap-2">
+<div class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+<span class="brand-font text-2xl font-extrabold tracking-tighter text-white">Ethereal Tickets</span>
+</div>
+<!-- Content -->
+<div class="relative z-10 max-w-md">
+<h2 class="brand-font text-5xl font-extrabold text-white leading-tight tracking-tighter mb-6">
+                    Unlock the world's most <span class="text-primary-fixed">exclusive</span> stages.
+                </h2>
+<p class="text-white/80 text-lg font-medium leading-relaxed mb-8">
+                    From front-row concert seats to world-class sporting events, your premium access begins here. Effortless, elegant, ethereal.
+                </p>
+<!-- Ticket Preview (Glassmorphism) -->
+<div class="glass-effect rounded-xl p-6 border border-white/20 shadow-2xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-bold text-primary tracking-widest uppercase mb-1">Upcoming Event</p>
+<h3 class="brand-font text-xl font-bold text-on-background">Midnight Symphony</h3>
+</div>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                            Oct 24, 2024
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Opera House
+                        </div>
+</div>
+</div>
+</div>
+<!-- Footer Quote -->
+<div class="relative z-10">
+<p class="text-white/60 text-sm font-medium">Join 50,000+ enthusiasts booking with confidence today.</p>
+</div>
+</section>
+<!-- Right Side: Minimalist Form -->
+<section class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 md:p-24 bg-surface">
+<div class="w-full max-w-md space-y-8">
+<!-- Header -->
+<div class="space-y-2">
+<h1 class="brand-font text-4xl font-extrabold text-on-background tracking-tighter">Welcome back</h1>
+<p class="text-on-surface-variant font-medium">Please enter your details to access your tickets.</p>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-all active:scale-[0.98]">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwc4jPGQUb3y1zJIx5fmeS6jO8jeIh_4MAjR1wQ8skl4w-05Aa_r3Ib_Oghyt5a04hur8GKPr65Xwou_rJT_up9KwQDm1rM7h5mio9w5YYRw0RE2XLm6HLPSRPyiDfVfwc5Bt76RKlp_lYbUyCJCN-XPxgbDlwtXlbRYEiwwZ5XI0VJfQAI4qQSdrLfkCzJ5v-h5nGqtMedaQGc5K-lHXWAi_-X_8_Pun9x45AXDKb_YlQiO3d_MjfvhMmOND3R94dvyDAxxp44nu5"/>
+<span class="text-sm font-semibold text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-primary text-xl">phone_iphone</span>
+<span class="text-sm font-semibold text-on-surface">OTP Login</span>
+</button>
+</div>
+<div class="relative py-4 flex items-center">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-4 text-on-surface-variant text-xs font-bold tracking-widest uppercase">or sign in with email</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<!-- Form -->
+<form class="space-y-6">
+<div class="space-y-4">
+<div class="relative group">
+<label class="block text-sm font-bold text-on-surface-variant mb-1.5 ml-1">Email Address</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-0 rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline text-on-surface font-medium" placeholder="name@example.com" type="email"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+</div>
+</div>
+<div class="relative group">
+<div class="flex justify-between items-center mb-1.5 ml-1">
+<label class="text-sm font-bold text-on-surface-variant">Password</label>
+<a class="text-xs font-bold text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-0 rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline text-on-surface font-medium" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-1">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" id="remember" type="checkbox"/>
+<label class="text-sm font-medium text-on-surface-variant cursor-pointer" for="remember">Remember me for 30 days</label>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all active:scale-[0.98]" type="submit">
+                        Sign In
+                    </button>
+</form>
+<!-- Signup Link -->
+<div class="text-center">
+<p class="text-sm font-medium text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline ml-1" href="#">Create an account</a>
+</p>
+</div>
+<!-- Legal/Accessibility -->
+<div class="pt-12 text-center">
+<div class="flex justify-center gap-6 mb-4">
+<a class="text-xs font-bold text-outline hover:text-on-surface transition-colors uppercase tracking-widest" href="#">Privacy Policy</a>
+<a class="text-xs font-bold text-outline hover:text-on-surface transition-colors uppercase tracking-widest" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

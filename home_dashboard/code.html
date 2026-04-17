@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ethereal Tickets - Home Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#494bd6",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#464554",
+                    "inverse-primary": "#c0c1ff",
+                    "outline-variant": "#c7c4d7",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary": "#006e2f",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#767586",
+                    "secondary-fixed": "#6bff8f",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary": "#825100",
+                    "secondary-container": "#6bff8f",
+                    "surface-container": "#eceef0",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#4648d4",
+                    "primary-container": "#6063ee",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#a36700",
+                    "on-primary-fixed": "#07006c",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#002109",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+<nav class="bg-white/70 dark:bg-slate-950/70 backdrop-blur-2xl shadow-sm shadow-indigo-500/5 flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-extrabold tracking-tighter text-indigo-600 dark:text-indigo-400 font-headline">Ethereal Tickets</span>
+<div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] tracking-tight">
+<a class="text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400 pb-1 hover:text-indigo-500 transition-colors" href="#">Discover</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 transition-colors" href="#">Bookings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 transition-colors" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-2 gap-3 w-80">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-label" placeholder="Search experiences..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-slate-500 font-medium px-4 py-2 hover:bg-slate-100 rounded-xl transition-all">Admin Console</button>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="Close up portrait of a young man with a warm smile in bright natural daylight, soft professional studio quality" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRuKDOLumVxW5RjRM1kXWfUkawmAZQ7EkKGJCTRkJZ0Pw5l0ce9FP_O_hPAI8p8Mr4yQYYzsHONB1lM3S089u-7FyYS3iZJxhrrDIkH9wBIxjEpixK6VukODHagm54leUXojPF8kbhqODpYUvaTlEmSyZp2LpMcRqqxBLhQgaE-meT4epCvdCY5Vdx_4msIp_FDd5iVk0970Y9G8y2nAsNv3dIXhU5sxY62LJJkX07rY6mUMX26MqAnkgmEmo8RqvGjxJ6NDd15_l_"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="pt-24 pb-32">
+<!-- Hero Section: Featured Banners -->
+<section class="px-8 max-w-screen-2xl mx-auto mb-16">
+<div class="relative w-full h-[480px] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10"></div>
+<img alt="Featured Event" class="absolute inset-0 w-full h-full object-cover" data-alt="Cinematic wide shot of a futuristic concert stage with vibrant blue and magenta laser lights and a silhouetted crowd" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1uiVc_pps1DY0z4c9Dehfu1A1gBY_AonNsWojrjvfU6UbTrxt0RreANEeGehB32nRKMA9k2hKxQN6PEalCpdUyGS9-mjUKGJILoY6oQh4xKpW9GRTKRm2nF153apOjkkKewfok4zVFe1DkkJuqld6E_e1GyCQn1R3rdSUaIBzChYvq3jWfiIV0xj_c___xzGYUGvlpk6vn901G3DF3RKaAFHoKjwALzcQbrw7vzbemxpIfb_nTV6vChTXxDVuag93KY0HXAsywcXY"/>
+<div class="relative z-20 h-full flex flex-col justify-center px-12 md:px-24 max-w-4xl">
+<span class="text-primary-fixed font-headline font-bold tracking-widest uppercase text-sm mb-4">Limited Availability</span>
+<h1 class="text-white text-5xl md:text-7xl font-extrabold font-headline leading-[1.1] tracking-tight mb-6">
+                        Neon Dreams:<br/><span class="text-indigo-400">The 2024 Gala</span>
+</h1>
+<p class="text-slate-300 text-lg md:text-xl max-w-xl mb-8 leading-relaxed">
+                        Experience the intersection of art and technology in an immersive nocturnal landscape. Tickets selling out fast.
+                    </p>
+<div class="flex items-center gap-4">
+<button class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-indigo-500/20 transition-all scale-100 active:scale-95">
+                            Book Now
+                        </button>
+<button class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all">
+                            View Details
+                        </button>
+</div>
+</div>
+<!-- Pagination Dots -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+<div class="w-8 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white/40"></div>
+<div class="w-2 h-2 rounded-full bg-white/40"></div>
+</div>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="px-8 max-w-screen-2xl mx-auto -mt-24 relative z-30 mb-16">
+<div class="bg-white/80 backdrop-blur-3xl p-4 rounded-xl shadow-[0_20px_50px_rgba(99,102,241,0.1)] flex flex-wrap lg:flex-nowrap items-center gap-2 border border-white">
+<div class="flex-1 min-w-[200px] flex items-center gap-4 px-6 py-4 hover:bg-slate-50 transition-colors rounded-lg group">
+<span class="material-symbols-outlined text-indigo-500">location_on</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Location</span>
+<input class="bg-transparent border-none p-0 text-on-surface font-semibold focus:ring-0" type="text" value="San Francisco, CA"/>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-slate-100"></div>
+<div class="flex-1 min-w-[200px] flex items-center gap-4 px-6 py-4 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-indigo-500">calendar_today</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Date</span>
+<input class="bg-transparent border-none p-0 text-on-surface font-semibold focus:ring-0" type="text" value="Oct 24 - Oct 28"/>
+</div>
+</div>
+<div class="hidden lg:block w-px h-10 bg-slate-100"></div>
+<div class="flex-1 min-w-[200px] flex items-center gap-4 px-6 py-4 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-indigo-500">confirmation_number</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Experience</span>
+<input class="bg-transparent border-none p-0 text-on-surface font-semibold focus:ring-0" type="text" value="Movies &amp; Events"/>
+</div>
+</div>
+<button class="w-full lg:w-auto bg-indigo-600 hover:bg-indigo-700 text-white h-14 px-10 rounded-lg flex items-center justify-center gap-2 font-bold transition-all active:scale-95">
+<span class="material-symbols-outlined">search</span>
+                    Search
+                </button>
+</div>
+</section>
+<!-- Category Grid -->
+<section class="px-8 max-w-screen-2xl mx-auto mb-20">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+<div class="bg-white p-8 rounded-xl flex flex-col items-center justify-center gap-4 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group cursor-pointer border border-transparent hover:border-indigo-100">
+<div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">movie</span>
+</div>
+<span class="font-headline font-bold text-slate-700">Movies</span>
+</div>
+<div class="bg-white p-8 rounded-xl flex flex-col items-center justify-center gap-4 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group cursor-pointer border border-transparent hover:border-indigo-100">
+<div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">festival</span>
+</div>
+<span class="font-headline font-bold text-slate-700">Events</span>
+</div>
+<div class="bg-white p-8 rounded-xl flex flex-col items-center justify-center gap-4 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group cursor-pointer border border-transparent hover:border-indigo-100">
+<div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">directions_bus</span>
+</div>
+<span class="font-headline font-bold text-slate-700">Bus</span>
+</div>
+<div class="bg-white p-8 rounded-xl flex flex-col items-center justify-center gap-4 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group cursor-pointer border border-transparent hover:border-indigo-100">
+<div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">train</span>
+</div>
+<span class="font-headline font-bold text-slate-700">Train</span>
+</div>
+<div class="bg-white p-8 rounded-xl flex flex-col items-center justify-center gap-4 hover:shadow-xl hover:shadow-indigo-500/5 transition-all group cursor-pointer border border-transparent hover:border-indigo-100">
+<div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">flight</span>
+</div>
+<span class="font-headline font-bold text-slate-700">Flights</span>
+</div>
+</div>
+</section>
+<!-- Trending Now -->
+<section class="mb-20">
+<div class="px-8 max-w-screen-2xl mx-auto flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Trending Now</h2>
+<p class="text-slate-500 font-medium">The most popular experiences this week in your city.</p>
+</div>
+<button class="text-indigo-600 font-bold flex items-center gap-2 hover:underline">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="flex overflow-x-auto gap-8 px-8 pb-8 hide-scrollbar scroll-smooth">
+<!-- Movie Card -->
+<div class="flex-none w-[340px] group cursor-pointer">
+<div class="relative h-[480px] rounded-xl overflow-hidden mb-6 shadow-lg shadow-indigo-500/5">
+<img alt="Cinema Poster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern aesthetic movie poster of a glowing geometric shape in a dark misty forest, moody cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpbYF679z3ks3hZhEWifMCjFzJly2pu78WYAEAJ-3EztFTZhsjlt23pDWpzkEe2arEeRO8Pu4qy0dPuX8jc5G-AIJF_38HBf_NnOAGhMgSjU9QQNV54K6eoIgWd16l7IH3xAUCmXtmkm66374SaYpS6FloVLhm6E7ul_guCgGt6k81FJb_liHoKdEh2mrESB3iZbTZxikmPy8e0p4Tw9mdHJhThd6KabvuuXbDAQ9O5kqYNx7uy329vhqBfG-yY8nBmS_pgk9GLFhr"/>
+<div class="absolute top-4 left-4 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">MUST WATCH</div>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent p-6 flex flex-col justify-end">
+<span class="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-1">Sci-Fi • 2h 15m</span>
+<h3 class="text-white text-2xl font-bold font-headline mb-4">Interstellar Echoes</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center text-white/80 gap-1 text-sm">
+<span class="material-symbols-outlined text-yellow-400 text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    4.9 (1.2k)
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Event Card -->
+<div class="flex-none w-[340px] group cursor-pointer">
+<div class="relative h-[480px] rounded-xl overflow-hidden mb-6 shadow-lg shadow-indigo-500/5">
+<img alt="Festival Poster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Outdoor music festival at sunset with large main stage, colorful stage lighting, and excited fans waving glow sticks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB87Mjrw5tjnvX8AmmO8zIS-DcGejELRYq03UzoOltjvm_a_T__I9zZ3-SIagyXXDKnoewjKH_ZtcF5YLj1qFcbADPYtFGXyG_fgeJLaN7ZjQmiKbco7gvmvxm2McCykP08TazgUu7cqd78EBXIgCQKlf2FGTrxL9s_OniwMtBR6zuYLj9lUGCnaHdjDkU6WmK5HPu-MbfjkeU2M_PvJacoDP2JuGy5SlLNiFRCBhZgvtJ6xgxVFLETywfgPGt16PrpIgewXDrKoepA"/>
+<div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">FAST FILLING</div>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent p-6 flex flex-col justify-end">
+<span class="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-1">Live Concert • Oct 28</span>
+<h3 class="text-white text-2xl font-bold font-headline mb-4">Velocity Tour 24</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center text-white/80 gap-1 text-sm">
+<span class="material-symbols-outlined text-indigo-400 text-base">location_on</span>
+                                    Oracle Arena
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Theatre Card -->
+<div class="flex-none w-[340px] group cursor-pointer">
+<div class="relative h-[480px] rounded-xl overflow-hidden mb-6 shadow-lg shadow-indigo-500/5">
+<img alt="Theatre Poster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Dramatic close up of a velvet red theatre curtain under a single bright golden spotlight, high contrast editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ6tuAHqHvU4vlM8e00VtaqaVPyALq9ktTMFg9kqQ-Yd1QPrBCO8Y5FHsaojX4LxNwT0XM4HlV6ZiJMk2bFRnw7I1d1uOsc1O0OYPX8sjcgulsyTj2CBpAeTvbEH8Irh_cbNCWDRe1KYJGoPzRYi46cREVvOBceR5rtMilz3tBS5LAbCkEf1ZYwqW8BYLNBaWBAwMXZ_j6iq6dW4CgjlJ6zg4wBrlxc-flboMy_5tOu7P8PzJ8B-pGgZWyLsTvyYVuWuX7sMhv9qRb"/>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent p-6 flex flex-col justify-end">
+<span class="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-1">Classical • 3h</span>
+<h3 class="text-white text-2xl font-bold font-headline mb-4">The Last Sonata</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center text-white/80 gap-1 text-sm">
+<span class="material-symbols-outlined text-yellow-400 text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    5.0 (850)
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sport Card -->
+<div class="flex-none w-[340px] group cursor-pointer">
+<div class="relative h-[480px] rounded-xl overflow-hidden mb-6 shadow-lg shadow-indigo-500/5">
+<img alt="Sports Poster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Action shot of a crowded stadium during a nighttime sports match with bright field lights and green turf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV_NcoM-AaGpGvb4pN6E3Y9_Jro60Omzs5U92TsJMO9tzn2RpwL16-s6wNd0CEWlUck_5NrGGG8Zb3ipt_RkAIu7aVLU2pHAdzNP6PGRWNvZmFBERMfRkOJXHdczqnJeBKMafHqk4APWWduoYiitEYCKgR3Z2cZq5a-xA8BM7Bjsj60e2amtRy2PvEYK8RyRnnXvm1j6i0z1uztvsarAXU8FC43_BikT0ZuCoBfX6tSSNaor56g3YQlnqAdoJy1TbVPGNWN__k_yR-"/>
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent p-6 flex flex-col justify-end">
+<span class="text-indigo-300 text-xs font-bold uppercase tracking-widest mb-1">Football • Tonight</span>
+<h3 class="text-white text-2xl font-bold font-headline mb-4">Finals: United v City</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center text-white/80 gap-1 text-sm">
+<span class="material-symbols-outlined text-indigo-400 text-base">location_on</span>
+                                    Wembley Stadium
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Personalized Recommendations -->
+<section class="bg-indigo-50/30 py-20 mb-20 border-y border-indigo-100/50">
+<div class="px-8 max-w-screen-2xl mx-auto mb-12">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-1 bg-indigo-600"></div>
+<span class="text-indigo-600 font-bold uppercase tracking-[0.2em] text-xs">For You, Alexander</span>
+</div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface">Picked for Your Weekend</h2>
+</div>
+<div class="px-8 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Rec 1 -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex gap-6 hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="w-32 h-32 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Tech Meetup" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" data-alt="Interior of a modern coworking space with tech entrepreneurs talking in small groups, warm wood accents and plants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3jkdNxeKdPj83ds-wdO9k_K9B1kjxS1BWqja6WvnQaVG2-fVW0MvpsxHqhJm1QqRIm3I397i7dww8IV5OQa2rpylNg9yAHFXPTUFVsUCCrHeEPXPqY1_Ik56RUZsAcapLXehEhtl37gAIKCcB1dDrcaDLcy3ta0GDVPtTwdiKiIRNm9e0Wkby8n8PDbqvhqXbBBrh59-x-HRpxO3kZz8MPcsT6LTx-sugM5dezvE__GvIPFFH1tMZmqpg4HsqVDzgzXcU6OsdHbCl"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-indigo-600 transition-colors">AI &amp; Design 2024</h4>
+<p class="text-slate-500 text-sm mb-3">Sat, Oct 26 • 10:00 AM</p>
+<div class="flex items-center justify-between">
+<span class="text-indigo-600 font-bold">$24.00</span>
+<span class="bg-indigo-50 text-indigo-600 text-[10px] font-bold px-2 py-1 rounded">TECH</span>
+</div>
+</div>
+</div>
+<!-- Rec 2 -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex gap-6 hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="w-32 h-32 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Jazz Bar" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" data-alt="Close up of a saxophone being played under low moody club lights with soft glowing bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdzo1n3wWIpyQqKaAiCHN_fUnhvh9cadlhIHSVqMlTFNS-eb4TfkogervqJvOvMImoLegxyHWDHVvZJK40e7famzX-Yq1gqrKIMtXnA1MSrl3bVDxA4JKWe7LkdVtzs7PM0pzxhb6Td88PtnskMW_wq-roPz2FvBDzXvJ7PQl0B2sf-TjQ4_wtPRcq35tgQhzmkKwTlsAQCEesbND8P4QWfejCnh4a7SaejXqPhaNtHPlog-xwDfLyui-Ts-565SaN6fD0nA0eXwRJ"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-indigo-600 transition-colors">Midnight Jazz Sessions</h4>
+<p class="text-slate-500 text-sm mb-3">Sun, Oct 27 • 9:00 PM</p>
+<div class="flex items-center justify-between">
+<span class="text-indigo-600 font-bold">$45.00</span>
+<span class="bg-emerald-50 text-emerald-600 text-[10px] font-bold px-2 py-1 rounded">MUSIC</span>
+</div>
+</div>
+</div>
+<!-- Rec 3 -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex gap-6 hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="w-32 h-32 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Gym Event" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" data-alt="Bright high-end fitness studio with clean lines and modern gym equipment, sunlight streaming through large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyHfj0aLRubMMbwrKqXf8VwaUjKCda0muJFAhpqEiJXqr6ipoNcps1LW7HX0RL5qGmrF5o_0wkz8VAk2prbFgnsQi2F-E_LAYvBYhEUR-E9tYL072oeAytY3LLpC3qcu3VdiWGZ_8-nK6qBId9dJyZPdHUAfdDdPwofoCmW_IY9UOYgeC4KwkKN7QhUpZWPNQSRV69Pi_3aGD7NMyYqw214Od4PJTlhL8SKkgGyI73xDOjeSgS3HCB5RJievRAmgIJr47zHUy3LJBg"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-indigo-600 transition-colors">Sunrise Yoga Festival</h4>
+<p class="text-slate-500 text-sm mb-3">Mon, Oct 28 • 6:30 AM</p>
+<div class="flex items-center justify-between">
+<span class="text-indigo-600 font-bold">FREE</span>
+<span class="bg-orange-50 text-orange-600 text-[10px] font-bold px-2 py-1 rounded">HEALTH</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Promo -->
+<section class="px-8 max-w-screen-2xl mx-auto">
+<div class="bg-indigo-600 rounded-xl overflow-hidden relative p-12 md:p-24">
+<div class="absolute inset-0 opacity-10">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+</svg>
+</div>
+<div class="relative z-10 max-w-2xl mx-auto text-center">
+<h2 class="text-4xl md:text-5xl font-extrabold font-headline text-white mb-6 leading-tight">Unlock Exclusive Early-Bird Access</h2>
+<p class="text-indigo-100 text-lg mb-10 opacity-80">Join our newsletter to receive weekly curations and member-only discounts on the world's most sought-after tickets.</p>
+<div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+<input class="flex-1 bg-white/10 border-white/20 text-white placeholder:text-indigo-200 rounded-lg px-6 py-4 focus:ring-2 focus:ring-white/50 focus:border-transparent outline-none" placeholder="Enter your email" type="email"/>
+<button class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold hover:bg-indigo-50 transition-all shadow-lg">Subscribe</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl shadow-[0_-10px_40px_rgba(99,102,241,0.08)] rounded-t-[24px]">
+<a class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl px-5 py-2.5 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans']">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 active:bg-indigo-50 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans']">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 active:bg-indigo-50 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1">confirmation_number</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans']">My Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 active:bg-indigo-50 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans']">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only on Home) -->
+<button class="fixed bottom-10 right-10 z-40 bg-indigo-600 text-white p-5 rounded-full shadow-2xl shadow-indigo-500/40 hover:scale-110 active:scale-95 transition-all hidden md:flex items-center justify-center group">
+<span class="material-symbols-outlined">add</span>
+<span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs group-hover:ml-2 transition-all duration-500 font-bold">New Booking</span>
+</button>
+<footer class="bg-surface-container py-20 px-8 mt-20">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<span class="text-2xl font-extrabold tracking-tighter text-indigo-600 mb-6 block font-headline">Ethereal Tickets</span>
+<p class="text-slate-500 leading-relaxed mb-8">Redefining the booking experience through curated access and editorial design.</p>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">share</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">language</span>
+</div>
+</div>
+</div>
+<div>
+<h5 class="font-headline font-bold text-slate-800 mb-6">Experience</h5>
+<ul class="space-y-4 text-slate-500">
+<li class="hover:text-indigo-600 cursor-pointer">Live Events</li>
+<li class="hover:text-indigo-600 cursor-pointer">Cinema Plus</li>
+<li class="hover:text-indigo-600 cursor-pointer">Travel Hub</li>
+<li class="hover:text-indigo-600 cursor-pointer">VIP Concierge</li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-slate-800 mb-6">Company</h5>
+<ul class="space-y-4 text-slate-500">
+<li class="hover:text-indigo-600 cursor-pointer">About Us</li>
+<li class="hover:text-indigo-600 cursor-pointer">Careers</li>
+<li class="hover:text-indigo-600 cursor-pointer">Partner With Us</li>
+<li class="hover:text-indigo-600 cursor-pointer">Media Kit</li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-slate-800 mb-6">Support</h5>
+<ul class="space-y-4 text-slate-500">
+<li class="hover:text-indigo-600 cursor-pointer">Help Center</li>
+<li class="hover:text-indigo-600 cursor-pointer">Safety Protocol</li>
+<li class="hover:text-indigo-600 cursor-pointer">Terms of Service</li>
+<li class="hover:text-indigo-600 cursor-pointer">Privacy Policy</li>
+</ul>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto pt-12 mt-12 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-slate-400 text-sm">© 2024 Ethereal Tickets. All rights reserved.</span>
+<div class="flex gap-8 text-sm font-bold text-slate-400">
+<a class="hover:text-indigo-600" href="#">English (US)</a>
+<a class="hover:text-indigo-600" href="#">USD ($)</a>
+</div>
+</div>
+</footer>
+</body></html>

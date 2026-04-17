@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#494bd6",
+                    "surface": "#f7f9fb",
+                    "on-surface-variant": "#464554",
+                    "inverse-primary": "#c0c1ff",
+                    "outline-variant": "#c7c4d7",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary": "#006e2f",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#767586",
+                    "secondary-fixed": "#6bff8f",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary": "#825100",
+                    "secondary-container": "#6bff8f",
+                    "surface-container": "#eceef0",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#4648d4",
+                    "primary-container": "#6063ee",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#a36700",
+                    "on-primary-fixed": "#07006c",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed": "#002109",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 z-50 w-full glass-nav shadow-sm shadow-indigo-500/5">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-extrabold tracking-tighter text-indigo-600">Ethereal Tickets</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Plus_Jakarta_Sans'] tracking-tight text-indigo-600 border-b-2 border-indigo-600 pb-1" href="#">Discover</a>
+<a class="font-['Plus_Jakarta_Sans'] tracking-tight text-slate-500 hover:text-indigo-500 transition-colors" href="#">Bookings</a>
+<a class="font-['Plus_Jakarta_Sans'] tracking-tight text-slate-500 hover:text-indigo-500 transition-colors" href="#">Support</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-5 py-2 text-indigo-600 font-semibold hover:bg-indigo-50 transition-colors rounded-xl">Admin Console</button>
+<button class="px-6 py-2.5 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-indigo-500/20 active:scale-95 transition-transform">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row gap-8">
+<!-- Left Sidebar Filters -->
+<aside class="w-full md:w-72 flex-shrink-0">
+<div class="sticky top-24 space-y-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">filter_list</span>
+                            Filters
+                        </h3>
+<!-- Date Filter -->
+<div class="mb-8">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4 block">Date</label>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Today</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-md text-primary font-medium">This Weekend</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Next Week</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-8">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4 block">Price Range</label>
+<div class="px-2">
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<div class="flex justify-between mt-2 text-xs text-on-surface-variant font-medium">
+<span>$0</span>
+<span>$500+</span>
+</div>
+</div>
+</div>
+<!-- Category -->
+<div class="mb-8">
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4 block">Category</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 bg-primary-fixed text-on-primary-fixed text-xs font-bold rounded-full">Concerts</button>
+<button class="px-3 py-1.5 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full hover:bg-surface-container-high transition-colors">Theater</button>
+<button class="px-3 py-1.5 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full hover:bg-surface-container-high transition-colors">Sports</button>
+<button class="px-3 py-1.5 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full hover:bg-surface-container-high transition-colors">Comedy</button>
+</div>
+</div>
+<!-- Rating -->
+<div>
+<label class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4 block">Rating</label>
+<div class="space-y-2">
+<button class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-xs font-bold ml-1 text-on-surface-variant">&amp; up</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1">
+<!-- Top Sort & Search Results Info -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="text-4xl font-extrabold tracking-tight mb-2">Live Experiences</h1>
+<p class="text-on-surface-variant text-body-md">Showing 128 results for <span class="font-bold text-on-surface">"Concerts in London"</span></p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-2 text-sm font-bold text-primary bg-surface-container-lowest rounded-lg shadow-sm">Popularity</button>
+<button class="px-4 py-2 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Price</button>
+<button class="px-4 py-2 text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Time</button>
+</div>
+</div>
+<!-- Results Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Result Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="wide angle shot of a massive concert crowd with purple and blue stage lights and laser beams cutting through haze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtEwWS8Pa5EUXQlzPRN1D4JnDbA9cs5MUswbnkR2fKvKbuZ7dscrX5MUmKWmLzc-WftlbOOJchQFByuxKGowEb8H6T9sq041xk3rMf7DeDi6Gy1sbC94bFh5E0RWt8nGM-by03sEj7Wjrq4goSId8aELSsPm__QtAOJGTNiYnUtUS_322NF7Yxj5THu8o4IjBowRA1O7vb-6bkWVAfXPoJPLE4ameXjoGYJYzHYbzuO7H0PEEYN8MG6UogHZPRCR8ym6oANwzSB7rp"/>
+<div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-extrabold uppercase tracking-tighter text-indigo-600">Selling Fast</div>
+<button class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-md hover:bg-white/40 rounded-full text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-bold text-primary mb-1 block">CONCERT</span>
+<h3 class="text-xl font-bold leading-tight">Neon Echoes: World Tour 2024</h3>
+</div>
+<div class="text-right">
+<div class="text-2xl font-extrabold text-on-surface tracking-tighter">$89</div>
+<div class="text-[10px] text-on-surface-variant font-medium">per ticket</div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-6">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>The O2 Arena, London</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Sat, Oct 12</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-orange-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+<span class="text-on-surface-variant text-xs">(1.2k reviews)</span>
+</div>
+<button class="px-5 py-2 bg-surface-container-highest text-primary font-bold rounded-lg group-hover:bg-primary group-hover:text-white transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="man playing saxophone on a dimly lit jazz club stage with warm golden ambient light and blurry audience" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcPOHooUIId_WzkN9oDFJFuTiR_GanJZMf0Lo456NxqTVmF80KRnPplXjsqWXigi1naa6WiaUAiAb5GI_7XP2VyhFW6_Oya40sZc2Ra5iTc0yjDFHCHeJQ_Nk_n9cBc-JhdfG7UHgJzNefFZffB6fY070XC4EI4HonF88qvRIfRZCO3Qt95kNLnrS_C9J8WtoddEStpK6zDKAh2_BFldo-NDth91qqpqT71JTtx58xmFJzhMsILt0HBAZERtDO_ckc1zPaScNQhJo5"/>
+<div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-extrabold uppercase tracking-tighter text-indigo-600">Exclusive</div>
+<button class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-md hover:bg-white/40 rounded-full text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-bold text-primary mb-1 block">JAZZ &amp; BLUES</span>
+<h3 class="text-xl font-bold leading-tight">Midnight Jazz Sessions</h3>
+</div>
+<div class="text-right">
+<div class="text-2xl font-extrabold text-on-surface tracking-tighter">$45</div>
+<div class="text-[10px] text-on-surface-variant font-medium">per ticket</div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-6">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Blue Note, Chelsea</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Fri, Oct 11</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-orange-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.8</span>
+<span class="text-on-surface-variant text-xs">(450 reviews)</span>
+</div>
+<button class="px-5 py-2 bg-surface-container-highest text-primary font-bold rounded-lg group-hover:bg-primary group-hover:text-white transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="colorful electronic dance music festival with bright neon pink and blue lighting and energetic dancing people" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeWDWhcT70vKIuF5xQ9PN3teL5qFK388p-lmWS6TYOsVAv80kgSp2VTuXS2ASloXYMnrp8ZCBex8e56H7-0yJhVXwFXZ03787bdwThbAvb9JZalZvCmEI-IpROn1giIhIb4MGPqKDw4zc4MJ8uT0uH4K-zWBFXnDhW03_2uFI8498VOTTXePs28DGjrmDaeNuRf21x-RelPELZMxJ0c7sm8YdP7GtZxlS4swPyXAXRd3RvzvttG8R2_LSGDFbRq87lVDHrX39Ij2jD"/>
+<button class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-md hover:bg-white/40 rounded-full text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-bold text-primary mb-1 block">FESTIVAL</span>
+<h3 class="text-xl font-bold leading-tight">Prism Electronic Carnival</h3>
+</div>
+<div class="text-right">
+<div class="text-2xl font-extrabold text-on-surface tracking-tighter">$120</div>
+<div class="text-[10px] text-on-surface-variant font-medium">per ticket</div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-6">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Victoria Park</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Sun, Oct 13</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-orange-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.7</span>
+<span class="text-on-surface-variant text-xs">(3.1k reviews)</span>
+</div>
+<button class="px-5 py-2 bg-surface-container-highest text-primary font-bold rounded-lg group-hover:bg-primary group-hover:text-white transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Result Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="classical orchestra performers on a grand mahogany stage with dramatic spotlighting and elegant atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjcLhkp0NhpK8fLOlhgYoeejVMC_AVBRmNK-LpySNOG8lYzON2ni7smOHaRVvYAQxbEH5dWvhFCK2LwQ7TfkRPgeKBy9AgOSrVJ5yducItXp1HBVF-BJVU80-zmnay1EbPZPo16cUwWgiZ_a7cCcPBMVMhmwzcfqWKVqJLil5X2cddqqHxuMsqzTgUxaFff-Q3cl5Mt9a0lx3qzMS5qUEiiyId8KRjM85SHsFNRMWfrFidxV2yjer1CQ575_7rU02z2dZHKxEjp644"/>
+<div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-extrabold uppercase tracking-tighter text-indigo-600">Matinee</div>
+<button class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-md hover:bg-white/40 rounded-full text-white transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-bold text-primary mb-1 block">CLASSICAL</span>
+<h3 class="text-xl font-bold leading-tight">Symphony No. 5 Experience</h3>
+</div>
+<div class="text-right">
+<div class="text-2xl font-extrabold text-on-surface tracking-tighter">$65</div>
+<div class="text-[10px] text-on-surface-variant font-medium">per ticket</div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm mb-6">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Royal Albert Hall</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Sat, Oct 12</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-orange-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">5.0</span>
+<span class="text-on-surface-variant text-xs">(890 reviews)</span>
+</div>
+<button class="px-5 py-2 bg-surface-container-highest text-primary font-bold rounded-lg group-hover:bg-primary group-hover:text-white transition-all">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">3</button>
+<span class="px-2 py-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl shadow-[0_-10px_40px_rgba(99,102,241,0.08)] flex justify-around items-center px-4 pt-3 pb-8">
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-indigo-600 text-white rounded-2xl px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">My Tickets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2.5" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-bold font-['Plus_Jakarta_Sans'] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
